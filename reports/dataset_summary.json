@@ -1,0 +1,36 @@
+{
+  "low_resolution_welds": {
+    "images": 2000,
+    "validated_images": 2000,
+    "no_annotated_defect": 77,
+    "boxes_per_class": {
+      "pore": 3427,
+      "deposit": 1141,
+      "discontinuity": 4243,
+      "stain": 4126
+    },
+    "images_per_class": {
+      "pore": 515,
+      "deposit": 757,
+      "discontinuity": 1839,
+      "stain": 1136
+    }
+  },
+  "high_resolution_welds": {
+    "images": 1022,
+    "validated_images": 1022,
+    "no_annotated_defect": 0,
+    "boxes_per_class": {
+      "pore": 523,
+      "deposit": 1794,
+      "discontinuity": 2977,
+      "stain": 4181
+    },
+    "images_per_class": {
+      "pore": 229,
+      "deposit": 781,
+      "discontinuity": 1022,
+      "stain": 981
+    }
+  }
+}
