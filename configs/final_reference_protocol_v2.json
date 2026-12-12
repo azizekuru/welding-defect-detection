@@ -1,0 +1,134 @@
+{
+  "version": "final-reference-protocol-v2",
+  "phase": "test",
+  "purpose": "frozen_reference_holdout_comparison",
+  "model_requested": "gemini-3.5-flash-lite",
+  "prompt": "Inspect this grayscale photograph of a weld bead. Classify visible\nsurface defects using ONLY the image. Several defect types may coexist.\nDefinitions:\n- pore: a small cavity or hole in the weld surface, often round and sometimes clustered;\n- deposit: localized excess welding material or an accumulation along the bead;\n- discontinuity: a local interruption or partial absence of weld material along the bead;\n- stain: a localized change in the surface appearance, tone or texture, rather than a hole or material accumulation.\nDo not treat every shadow, reflection or regular weld ripple as a defect.\nFor each of the four classes, return true when you judge it visibly present,\notherwise false. All false means no visible defect among these four categories;\nit does not certify industrial acceptance. Return only the four boolean fields\npore, deposit, discontinuity, stain as a JSON object. Do not provide explanations.\n\nFour labelled whole-reference photographs follow. Their boolean labels describe the entire reference photograph. Optionally a REFERENCE PATCH ATLAS follows, made only from these same reference photographs. Each labelled atlas patch shows a dataset-annotated region of its stated target class with a small context margin. A target label does not assert that all surrounding pixels are defective or that other classes are absent. Patches labelled stain, discontinuity or deposit are not certified normal regions or universal negative examples of pore. The no-annotation whole-reference tile means no dataset annotation among the four classes, not certified weld quality. The atlas uses repeated native pixels; it adds no new detail and no additional reference specimens. Learn the surface appearances, not the artificial tile layout or labels, and do not copy any reference answer automatically. The last QUERY PHOTOGRAPH is a different specimen, has no annotations and may contain any combination of the classes. Classify ONLY that whole query photograph using the same four definitions. Return ONLY the four boolean JSON fields for the query, without explanation.",
+  "prompt_sha256": "87e2f6f5aee5375c0d91733d414d7dc9a09953149b332c58fb914299700e1e24",
+  "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 2048,
+    "responseMimeType": "application/json",
+    "responseJsonSchema": {
+      "type": "object",
+      "properties": {
+        "pore": {
+          "type": "boolean"
+        },
+        "deposit": {
+          "type": "boolean"
+        },
+        "discontinuity": {
+          "type": "boolean"
+        },
+        "stain": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pore",
+        "deposit",
+        "discontinuity",
+        "stain"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "reference_images": [
+    {
+      "sample_id": "dev_011",
+      "labels": {
+        "pore": false,
+        "deposit": false,
+        "discontinuity": false,
+        "stain": false
+      },
+      "sha256": "ac9e0a3f04d4dd8ff9de8f56466200418873c397b7b3e4ca221c3370551e19c3",
+      "annotation_sha256": "a2e204b8a5889f35b06a014db86b3cf18aee75232c1dfb68e1549702147b84ed"
+    },
+    {
+      "sample_id": "dev_019",
+      "labels": {
+        "pore": false,
+        "deposit": true,
+        "discontinuity": true,
+        "stain": false
+      },
+      "sha256": "4cbf6852e15d863efa03c94ecc68e82b926dd0a6628b13f7d6bc3504c16d16e0",
+      "annotation_sha256": "aa7d3c7826eff2c197094190580c4796135bb3b14005f5dc793ef4f853d30ab5"
+    },
+    {
+      "sample_id": "dev_022",
+      "labels": {
+        "pore": false,
+        "deposit": false,
+        "discontinuity": true,
+        "stain": false
+      },
+      "sha256": "1221d153f12b018ed1938e92bc6a24e25c4fa9e1c3423d232fb7f2e21ae3ea76",
+      "annotation_sha256": "0e6031019cefd9993d6536d29828c570c85c3849fb51259d909da19fc1a91f52"
+    },
+    {
+      "sample_id": "dev_023",
+      "labels": {
+        "pore": true,
+        "deposit": false,
+        "discontinuity": true,
+        "stain": true
+      },
+      "sha256": "7d9e2a386e4991314c91c232eaf12e16a2947a7d85737c44236fc2c327879429",
+      "annotation_sha256": "685c40063e01ce42715f6717c49f4aaedea77169315a2d2b599ce2abcfae3505"
+    }
+  ],
+  "request_template_sha256": "2b0c80c9b3613690b4a2e099363be15c3d9757182b83e0535432e77a0d9d2c63",
+  "preprocessing": {
+    "illumination": {
+      "sigma_height_fraction": 0.25,
+      "minimum_sigma": 2.0,
+      "offset": 128.0
+    },
+    "clahe": {
+      "clip_limit": 2.0,
+      "tile_grid": [
+        4,
+        2
+      ]
+    }
+  },
+  "conditions": [
+    "original",
+    "illumination_clahe"
+  ],
+  "primary_condition": "illumination_clahe",
+  "primary_metric": "macro_f1",
+  "selection": {
+    "seed": 20261212,
+    "annotation_positive": 80,
+    "annotation_negative": 20,
+    "minimum_positive_support_per_class": 15,
+    "method": "one image per capture/decoded-duplicate component; negatives first; class minima in fixed class order; fill positives; shuffle"
+  },
+  "total_images": 100,
+  "planned_tasks": 200,
+  "source_development_config_sha256": "22d90b7f2a406d404e11825a29bc5f10ff4ab3df27772c8cbf4e680dc3418a76",
+  "exclusion_manifest_sha256": {
+    "reserved_development": "9582c64069ee5869d65e6965c0d998802cca38c380a8d803b8a929e953d5c217",
+    "development": "4df10663d421f4638ef674f1a8c218ad3d346e29a9f9bc9b327c3ea89f1d6111",
+    "previous_holdout": "13d6806c31f580f52ecb13d842f9d2f0f6061524bd457309edd98e44af06e2c0"
+  },
+  "implementation_sha256": {
+    "run_frozen_reference_test.py": "01f8c565487a4968b8607900289449d49d0ded6648b269f643340d719bba83f9",
+    "report_frozen_reference_test.py": "47c67751ce38b96cd4572834e7adf7b4e651609dd9d31b5b1177eae5d7e90519",
+    "run_gemini_pilot.py": "f17f6cdceebd653431d67a69deee80b527eec29d27899adf5e4f4bec1cda46af",
+    "run_development.py": "0c3bbc8d3e917f943b9aa8cc5059c769ab26594cbacc9aa63c2e155b8c3c83a8",
+    "evaluate_pilot.py": "299eec6ead2a9e2b12183018c9610950335b1119a97ccf4b89350b9f5ae4def5"
+  },
+  "opencv_version": "4.10.0",
+  "numpy_version": "2.1.2",
+  "query_labels_supplied": false,
+  "query_region_annotations_supplied": false,
+  "atlas_supplied": false,
+  "binary_label": "any annotated pore/deposit/discontinuity/stain; not industrial acceptance",
+  "sampling_limitation": "class-enriched grouped sample, not natural prevalence; exact duplicates excluded, visual near-duplicates not exhaustively identified",
+  "stopping_rule": "keep all successful responses; resume failures only; no retuning, redraw or choosing the better test condition as a new final method"
+}

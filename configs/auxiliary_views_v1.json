@@ -1,0 +1,12 @@
+{
+  "version": "auxiliary-views-v1",
+  "photo_condition": "illumination_clahe",
+  "gaussian_kernel": 3,
+  "gaussian_sigma": 0.6,
+  "canny_low": 40,
+  "canny_high": 100,
+  "canny_l2": true,
+  "boundary_kernel": 3,
+  "otsu": "inverse threshold on the processed photograph",
+  "boundary": "mask minus erosion, 3x3 cross, zero border"
+}

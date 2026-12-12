@@ -1,0 +1,12 @@
+Inspect this grayscale photograph of a weld bead. Classify visible
+surface defects using ONLY the image. Several defect types may coexist.
+Definitions:
+- pore: a small cavity or hole in the weld surface, often round and sometimes clustered;
+- deposit: localized excess welding material or an accumulation along the bead;
+- discontinuity: a local interruption or partial absence of weld material along the bead. It does NOT require the entire bead to be completely separated. Inspect for locally missing material, reduced bead thickness or an irregular recessed boundary. Such regions may occur near either end or along the upper/lower bead edges. Judge visible material loss; do NOT label every rounded bead end, regular border, shadow or reflection as a discontinuity;
+- stain: a localized change in the surface appearance, tone or texture, rather than a hole or material accumulation.
+Do not treat every shadow, reflection or regular weld ripple as a defect.
+For each of the four classes, return true when you judge it visibly present,
+otherwise false. All false means no visible defect among these four categories;
+it does not certify industrial acceptance. Return only the four boolean fields
+pore, deposit, discontinuity, stain as a JSON object. Do not provide explanations.

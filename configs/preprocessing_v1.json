@@ -1,0 +1,7 @@
+{
+  "version": "development-v1",
+  "contrast": {"lower_percentile": 1.0, "upper_percentile": 99.0},
+  "bilateral": {"diameter": 5, "sigma_color": 15.0, "sigma_space": 3.0},
+  "variants": ["original", "contrast", "contrast_bilateral"],
+  "notes": "Development candidates only. All model-input images keep native dimensions. No labels or annotation boxes are used."
+}

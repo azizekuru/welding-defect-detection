@@ -1,0 +1,493 @@
+{
+  "checkpoint_date": "2026-12-12",
+  "project_status": "ongoing development; not a claim of finished high-accuracy classification",
+  "source_metrics_sha256": {
+    "frozen_reference_v2": "22dadca7e6dc8d01c7e5efeb4daf790f54fec24c0ec61001db439af991175836",
+    "classwise_pilot": "09e939680209c6906b7fc76ac299e1e47901a0f5642ff26cad4e8ddd4b6becf5",
+    "hydrogen_pilot": "2f54c79626f3ef0341b43b00d38689b51877de91ea13491ad8f0469293b3ed40"
+  },
+  "frozen_reference_v2": {
+    "evaluation_role": "Held out for the frozen v2 method at execution; consumed since then and not untouched for subsequent development",
+    "sampling": {
+      "images": 100,
+      "annotation_positive": 80,
+      "annotation_negative": 20,
+      "class_support": {
+        "pore": 33,
+        "deposit": 38,
+        "discontinuity": 79,
+        "stain": 51
+      }
+    },
+    "model": "gemini-3.5-flash-lite",
+    "results": {
+      "original": {
+        "images": 100,
+        "exact_match_count": 30,
+        "exact_match_accuracy": 0.3,
+        "correct_label_decisions": 288,
+        "label_decisions": 400,
+        "label_accuracy": 0.72,
+        "macro_f1": 0.6961693582100783,
+        "micro_f1": 0.7068062827225131,
+        "per_class": {
+          "pore": {
+            "tp": 26,
+            "fp": 24,
+            "fn": 7,
+            "tn": 43,
+            "precision": 0.52,
+            "recall": 0.7878787878787878,
+            "f1": 0.6265060240963856,
+            "support": 33
+          },
+          "deposit": {
+            "tp": 27,
+            "fp": 15,
+            "fn": 11,
+            "tn": 47,
+            "precision": 0.6428571428571429,
+            "recall": 0.7105263157894737,
+            "f1": 0.675,
+            "support": 38
+          },
+          "discontinuity": {
+            "tp": 51,
+            "fp": 1,
+            "fn": 28,
+            "tn": 20,
+            "precision": 0.9807692307692307,
+            "recall": 0.6455696202531646,
+            "f1": 0.7786259541984732,
+            "support": 79
+          },
+          "stain": {
+            "tp": 31,
+            "fp": 6,
+            "fn": 20,
+            "tn": 43,
+            "precision": 0.8378378378378378,
+            "recall": 0.6078431372549019,
+            "f1": 0.7045454545454546,
+            "support": 51
+          }
+        },
+        "binary": {
+          "tp": 64,
+          "fp": 2,
+          "fn": 16,
+          "tn": 18,
+          "precision": 0.9696969696969697,
+          "recall": 0.8,
+          "f1": 0.8767123287671232,
+          "accuracy": 0.82,
+          "balanced_accuracy": 0.8500000000000001,
+          "always_positive_baseline_accuracy": 0.8
+        }
+      },
+      "illumination_clahe": {
+        "images": 100,
+        "exact_match_count": 26,
+        "exact_match_accuracy": 0.26,
+        "correct_label_decisions": 296,
+        "label_decisions": 400,
+        "label_accuracy": 0.74,
+        "macro_f1": 0.7292592354578546,
+        "micro_f1": 0.7511961722488039,
+        "per_class": {
+          "pore": {
+            "tp": 28,
+            "fp": 21,
+            "fn": 5,
+            "tn": 46,
+            "precision": 0.5714285714285714,
+            "recall": 0.8484848484848485,
+            "f1": 0.6829268292682927,
+            "support": 33
+          },
+          "deposit": {
+            "tp": 29,
+            "fp": 27,
+            "fn": 9,
+            "tn": 35,
+            "precision": 0.5178571428571429,
+            "recall": 0.7631578947368421,
+            "f1": 0.6170212765957447,
+            "support": 38
+          },
+          "discontinuity": {
+            "tp": 66,
+            "fp": 4,
+            "fn": 13,
+            "tn": 17,
+            "precision": 0.9428571428571428,
+            "recall": 0.8354430379746836,
+            "f1": 0.8859060402684564,
+            "support": 79
+          },
+          "stain": {
+            "tp": 34,
+            "fp": 8,
+            "fn": 17,
+            "tn": 41,
+            "precision": 0.8095238095238095,
+            "recall": 0.6666666666666666,
+            "f1": 0.7311827956989247,
+            "support": 51
+          }
+        },
+        "binary": {
+          "tp": 71,
+          "fp": 6,
+          "fn": 9,
+          "tn": 14,
+          "precision": 0.922077922077922,
+          "recall": 0.8875,
+          "f1": 0.9044585987261147,
+          "accuracy": 0.85,
+          "balanced_accuracy": 0.79375,
+          "always_positive_baseline_accuracy": 0.8
+        }
+      }
+    },
+    "paired_changes": {
+      "binary": {
+        "processed_correct_original_wrong": 7,
+        "original_correct_processed_wrong": 4,
+        "both_correct": 78,
+        "both_wrong": 11
+      },
+      "exact_sets": {
+        "processed_correct_original_wrong": 4,
+        "original_correct_processed_wrong": 8,
+        "both_correct": 22,
+        "both_wrong": 66
+      },
+      "pore": {
+        "processed_correct_original_wrong": 7,
+        "original_correct_processed_wrong": 2,
+        "both_correct": 67,
+        "both_wrong": 24
+      },
+      "deposit": {
+        "processed_correct_original_wrong": 7,
+        "original_correct_processed_wrong": 17,
+        "both_correct": 57,
+        "both_wrong": 19
+      },
+      "discontinuity": {
+        "processed_correct_original_wrong": 16,
+        "original_correct_processed_wrong": 4,
+        "both_correct": 67,
+        "both_wrong": 13
+      },
+      "stain": {
+        "processed_correct_original_wrong": 7,
+        "original_correct_processed_wrong": 6,
+        "both_correct": 68,
+        "both_wrong": 19
+      }
+    },
+    "protocol_sha256": "7707775929a54648cd0138bdd01daa2d5d30969fcb671a41789213c153d0b1f2"
+  },
+  "classwise_pilot": {
+    "evaluation_role": "Eight selected development images, not an independent test",
+    "results": {
+      "previous_multilabel": {
+        "images": 8,
+        "per_class": {
+          "pore": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "tn": 3,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "deposit": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "tn": 3,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "discontinuity": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "tn": 1,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.9230769230769231,
+            "support": 6
+          },
+          "stain": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          }
+        },
+        "macro_f1": 0.8557692307692308,
+        "correct_class_decisions": 27,
+        "exact_sets": 4,
+        "binary": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "tn": 1,
+          "accuracy": 0.875,
+          "balanced_accuracy": 0.75
+        }
+      },
+      "classwise_references": {
+        "images": 8,
+        "per_class": {
+          "pore": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "tn": 3,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "deposit": {
+            "tp": 4,
+            "fp": 2,
+            "fn": 0,
+            "tn": 2,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 4
+          },
+          "discontinuity": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 2,
+            "tn": 2,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 6
+          },
+          "stain": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 1,
+            "tn": 3,
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1": 0.3333333333333333,
+            "support": 2
+          }
+        },
+        "macro_f1": 0.6708333333333334,
+        "correct_class_decisions": 22,
+        "exact_sets": 2,
+        "binary": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0
+        }
+      }
+    }
+  },
+  "hydrogen_pilot": {
+    "evaluation_role": "Same eight selected development images; candidate token cap differs from baseline",
+    "baseline_model": "gemini-3.5-flash-lite",
+    "candidate_model": "gemini-4-hydrogen",
+    "baseline_generation_config": {
+      "temperature": 0,
+      "maxOutputTokens": 2048,
+      "responseMimeType": "application/json",
+      "responseJsonSchema": {
+        "type": "object",
+        "properties": {
+          "pore": {
+            "type": "boolean"
+          },
+          "deposit": {
+            "type": "boolean"
+          },
+          "discontinuity": {
+            "type": "boolean"
+          },
+          "stain": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pore",
+          "deposit",
+          "discontinuity",
+          "stain"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "candidate_generation_config": {
+      "temperature": 0,
+      "maxOutputTokens": 8192,
+      "responseMimeType": "application/json",
+      "responseJsonSchema": {
+        "type": "object",
+        "properties": {
+          "pore": {
+            "type": "boolean"
+          },
+          "deposit": {
+            "type": "boolean"
+          },
+          "discontinuity": {
+            "type": "boolean"
+          },
+          "stain": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pore",
+          "deposit",
+          "discontinuity",
+          "stain"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "results": {
+      "baseline": {
+        "images": 8,
+        "per_class": {
+          "pore": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "tn": 3,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "deposit": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "tn": 3,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "discontinuity": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "tn": 1,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.9230769230769231,
+            "support": 6
+          },
+          "stain": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          }
+        },
+        "macro_f1": 0.8557692307692308,
+        "correct_class_decisions": 27,
+        "exact_sets": 4,
+        "binary": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "tn": 1,
+          "accuracy": 0.875,
+          "balanced_accuracy": 0.75
+        }
+      },
+      "candidate": {
+        "images": 8,
+        "per_class": {
+          "pore": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2,
+            "tn": 3,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714,
+            "support": 4
+          },
+          "deposit": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 1,
+            "tn": 3,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "discontinuity": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "tn": 1,
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.9230769230769231,
+            "support": 6
+          },
+          "stain": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          }
+        },
+        "macro_f1": 0.8111263736263736,
+        "correct_class_decisions": 26,
+        "exact_sets": 3,
+        "binary": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "tn": 1,
+          "accuracy": 0.875,
+          "balanced_accuracy": 0.75
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Binary labels mean annotation presence/absence, not certified weld quality.",
+    "Raw responses, private manifests, dataset files and API keys are not included.",
+    "The paper detector mAP is not directly comparable to image-level classification F1.",
+    "The high-resolution subset has no annotation-negative images and all images have discontinuity annotations."
+  ]
+}

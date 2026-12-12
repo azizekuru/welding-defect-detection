@@ -1,0 +1,64 @@
+{
+  "version": "final-protocol-v1",
+  "phase": "test",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "Inspect this grayscale photograph of a weld bead. Classify visible\nsurface defects using ONLY the image. Several defect types may coexist.\nDefinitions:\n- pore: a small cavity or hole in the weld surface, often round and sometimes clustered;\n- deposit: localized excess welding material or an accumulation along the bead;\n- discontinuity: a local interruption or partial absence of weld material along the bead;\n- stain: a localized change in the surface appearance, tone or texture, rather than a hole or material accumulation.\nDo not treat every shadow, reflection or regular weld ripple as a defect.\nFor each of the four classes, return true when you judge it visibly present,\notherwise false. All false means no visible defect among these four categories;\nit does not certify industrial acceptance. Return only the four boolean fields\npore, deposit, discontinuity, stain as a JSON object. Do not provide explanations.",
+  "prompt_sha256": "9f7122666454c2fef4c0e8292da238a4c8aa5ed6b6b62fb2782f0f9bdbaacbab",
+  "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 2048,
+    "responseMimeType": "application/json",
+    "responseJsonSchema": {
+      "type": "object",
+      "properties": {
+        "pore": {
+          "type": "boolean"
+        },
+        "deposit": {
+          "type": "boolean"
+        },
+        "discontinuity": {
+          "type": "boolean"
+        },
+        "stain": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pore",
+        "deposit",
+        "discontinuity",
+        "stain"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "conditions": [
+    "original",
+    "contrast"
+  ],
+  "contrast_percentiles": [
+    1.0,
+    99.0
+  ],
+  "resize_factor": 1,
+  "dataset_subset": "low_resolution_welds",
+  "test_images": 150,
+  "annotation_positive_images": 120,
+  "annotation_negative_images": 30,
+  "selection_seed": 20261210,
+  "selection": "enriched holdout; one image per capture/duplicate component; not natural prevalence",
+  "primary_metric": "macro_f1",
+  "other_metrics": [
+    "per_class_precision_recall_f1",
+    "label_accuracy",
+    "exact_match_accuracy",
+    "binary_accuracy",
+    "binary_balanced_accuracy"
+  ],
+  "operational_binary_label": "at least one annotated pore/deposit/discontinuity/stain; not industrial acceptance",
+  "development_groups_excluded": true,
+  "duplicate_pixels_excluded": true,
+  "known_invalid_annotations_excluded": true,
+  "ground_truth_supplied_to_model": false
+}

@@ -1,0 +1,17 @@
+{
+  "version": "classical-v2-development",
+  "notes_pdf_sha256": "f144b8010ec481e7e9525b707934e13b8ab0470d57dfaebcb13ae0289bba8395",
+  "clahe": {"clip_limit": 2.0, "tile_grid": [4, 2]},
+  "median": {"kernel": 3},
+  "unsharp": {"gaussian_kernel": 3, "sigma": 0.8, "amount": 0.75},
+  "illumination": {"sigma_height_fraction": 0.25, "minimum_sigma": 2.0, "offset": 128.0},
+  "diagnostics": {
+    "gaussian_kernel": 3,
+    "gaussian_sigma": 0.6,
+    "canny_low": 40,
+    "canny_high": 100,
+    "response_display_percentile": 99.0,
+    "boundary_kernel": 3
+  },
+  "notes": "Starting development settings, not optimized or validated. Six photograph variants and five diagnostic maps; no ground truth is read."
+}

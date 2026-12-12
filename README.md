@@ -1,14 +1,55 @@
-# Welding Defect Detection Using Classical Image Processing
+# Welding Defect Classification Using Classical Image Processing and a Vision LLM
 
 Digital Image Processing course project at Gebze Technical University.
 Developed by Sultan Azize Kuru and Dilara.
 
 ## Objective
 
-Detect and classify visible weld defects with Python and OpenCV using classical
-image processing. Identify annotated defects at image level and locate individual
-pores, deposits, discontinuities and stains. One image can contain several types.
-YOLO and other deep learning detectors are not part of our implementation.
+Apply classical image processing with Python/OpenCV, then classify the resulting
+images with an existing vision-capable LLM accessed without payment. Compare the
+same model on original and processed images against LoHi-WELD image-level labels.
+Predict the presence of pores, deposits, discontinuities and stains independently;
+one image can contain several types. We do not train a model or implement YOLO.
+Research question: does classical preprocessing improve LLM classification?
+
+## Current checkpoint: development continues
+
+Classical preprocessing, few-shot vision classification, annotation-blind region
+proposals and class-specific reference experiments are implemented. We use existing
+vision models; we do not train a neural network. The project is still being improved.
+
+A frozen paired experiment has been completed on **100 new low-resolution images**
+(80 annotation-positive, 20 annotation-negative), excluding earlier development/test
+capture groups and exact decoded duplicates. Its requested model was
+`gemini-3.5-flash-lite`, using four fixed whole-reference examples.
+
+| Input condition | Macro-F1 | Class-decision accuracy | Exact label sets | Binary accuracy | Balanced binary accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 0.696 | 72.0% | 30/100 | 82.0% | 85.0% |
+| Background correction + CLAHE | 0.729 | 74.0% | 26/100 | 85.0% | 79.4% |
+
+Preprocessing improved average class F1 in this sample, while deposit false
+positives increased and exact label-set accuracy declined. Binary accuracy alone
+must not be reported as overall defect-type classification accuracy. These scores
+describe an enriched sample, not industrial acceptance or natural prevalence.
+
+Further development has started because the remaining class errors are substantial.
+The completed holdout is now a historical evaluation of that frozen version; it
+must not be reused as an untouched test for later changes. A small class-specific
+reference pilot and a Hydrogen model pilot did not improve their matched development
+baselines. A high-resolution comparison has been proposed but has not been run.
+
+See [the results and limitations](docs/RESULTS_CHECKPOINT.md),
+[aggregate result data](reports/experiment_checkpoint.json),
+[the classical methods](docs/CLASSICAL_V2.md) and
+[the frozen holdout protocol](docs/FINAL_REFERENCE_TEST_V2.md).
+
+Raw datasets, API keys, response histories, anonymous query images and generated
+request payloads are kept locally. The scripts describe a sequence of experiments;
+several later runners require intermediate local manifests and saved responses.
+A fresh clone does not contain that runtime state, and regenerating model responses
+is not guaranteed to reproduce exact historical answers. Start with dataset import
+and inspection below, then follow the relevant experiment document.
 
 ## Dataset: LoHi-WELD
 
@@ -53,7 +94,7 @@ alone cannot evaluate both sides of a binary defect/no-defect classifier.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts/import_dataset.py --source "C:\Users\RDS\Downloads\weld-dataset\weld-dataset"
+.\.venv\Scripts\python.exe scripts/import_dataset.py --source "C:\path\to\extracted-lohi-weld"
 .\.venv\Scripts\python.exe scripts/inspect_dataset.py
 ```
 
@@ -73,23 +114,60 @@ It fails on unreadable data, unknown classes and unexplained size mismatches;
 known dimension swaps and invalid box extents are explicitly reported as warnings.
 This is dataset inspection, not prediction or evaluation.
 
-## Implementation plan
+## Experiment workflow
 
-1. Inspect annotated examples and negative images; establish label definitions.
-2. Keep a fixed held-out test set. Inspect naming/acquisition groups and duplicates
-   before splitting; related captures and defect crops from one image must stay
-   together. Tune thresholds and any classifier only on development data.
-3. Compare a thresholding baseline against contrast enhancement, filtering and
-   morphological processing. Consider Otsu and local thresholding experimentally.
-4. Extract candidate regions and shape/intensity features. Start with a pore
-   detector, then extend to discontinuities, deposits and stains. This is a planned
-   approach; class separability and performance are not yet established.
-5. Evaluate image-level defect/no-defect precision, recall, F1 and confusion matrix;
-   report imbalance and a majority baseline. Separately evaluate region detection
-   and class assignment with one-to-one box matching at IoU >= 0.5.
+1. Prepare 30 development images spanning the four classes and annotation-negative
+   examples. Keep labels private, use anonymous image names, and reserve capture
+   groups and duplicates from any future test set.
+2. Verify free image-input access and quotas for one model with a small pilot.
+3. Develop classical preprocessing only on development images. Inspect the effect
+   of contrast enhancement, filtering, thresholding and morphology on small defects.
+4. Fix preprocessing parameters and a prompt returning four boolean class values.
+   Record the exact model identifier, settings and request dates.
+5. Create an independent, fixed test set before final evaluation. Never send labels,
+   annotation rectangles, original OK/NG filenames or prior model answers as inputs.
+6. Run paired original-only and processed-only requests, independently, with the
+   same model and prompt. Save raw responses, parse errors and request failures.
+7. Report binary accuracy/balanced accuracy, per-class precision/recall/F1,
+   macro-F1 and exact label-set accuracy. Include class supports and a majority
+   baseline. Inspect both improvements and degradation, then write the report.
 
-Ground-truth defect boxes must never be used to crop input for an end-to-end test.
-They can support a separately described classification-only experiment.
-Box annotations do not provide pixel-level segmentation truth.
-Compare to the paper's detector scores only under matching splits, task definitions
-and metrics. No detection or classification results are claimed yet.
+The main experiment uses the low-resolution subset because it has both positive
+and annotation-negative images. High-resolution data can support a separately
+reported supplementary experiment. The paper's detection mAP is not directly
+comparable to our image-level classification metrics.
+
+## Prepare the development set
+
+```powershell
+python scripts/prepare_development.py
+```
+
+This writes 30 anonymous, unannotated, lossless grayscale PNG images to
+`outputs/development/images/`. Only those images may be sent to the model.
+`private_manifest.csv` contains true labels and source identifiers for offline
+evaluation; never send it to the model. `reserved_development_images.csv` records
+all related crops and identical JPEGs to exclude when constructing the test set.
+The known malformed-box capture group is excluded pending review. The four
+low-resolution examples already shown during exploration are development samples.
+
+Selection uses seed 464, one image per capture group and at least five images
+containing each defect type and five without annotated defects. Labels overlap;
+this is an enriched development sample, not an estimate of natural prevalence.
+The script refuses to overwrite nonempty output. Original data is unchanged.
+This preparation step creates neither test images nor LLM predictions.
+
+## Classical preprocessing candidates
+
+```powershell
+python scripts/preprocess_images.py
+```
+
+This exports three versions of each development image: original, percentile
+contrast stretching (1-99%), and contrast stretching followed by mild bilateral
+filtering. The 90 anonymous images retain native dimensions. Five human-only
+review sheets compare variants side by side. Parameters, hashes and image
+statistics are saved with the outputs; these are not classification metrics.
+
+See [the preprocessing notes](docs/PREPROCESSING.md) for settings, reproduction
+and limitations. These are the initial candidates; subsequent baseline evaluation and ongoing development are described above. Generated outputs are ignored by Git.

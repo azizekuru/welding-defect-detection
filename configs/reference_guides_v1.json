@@ -1,0 +1,10 @@
+{
+  "version": "reference-guides-v1",
+  "reference_scale": 4,
+  "canvas_width": 960,
+  "canvas_height": 380,
+  "photo_top": 64,
+  "box_thickness": 2,
+  "legend_top": 285,
+  "query_condition": "illumination_clahe"
+}

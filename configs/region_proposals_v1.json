@@ -1,0 +1,21 @@
+{
+  "version": "region-proposals-v1",
+  "bilateral": {"diameter": 3, "sigma_color": 10.0, "sigma_space": 1.0},
+  "morphology_kernels": [5, 9],
+  "minimum_response": 12,
+  "minimum_component_area": 2,
+  "maximum_component_area_fraction": 0.06,
+  "maximum_bbox_area_fraction": 0.12,
+  "maximum_width_fraction": 0.30,
+  "maximum_height_fraction": 0.75,
+  "maximum_aspect_ratio": 6.0,
+  "minimum_fill_ratio": 0.15,
+  "context_padding": 4,
+  "maximum_crop_area_fraction": 0.15,
+  "maximum_union_crop_fraction": 0.35,
+  "maximum_per_polarity": 3,
+  "maximum_total": 6,
+  "nms_iou": 0.35,
+  "border_score_factor": 0.75,
+  "score": "peak_response + mean_response + 5*log1p(component_area)"
+}

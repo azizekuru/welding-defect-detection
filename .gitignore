@@ -227,3 +227,10 @@ __marimo__/
 data/lohi-weld/
 reports/*.jpg
 reports/validation_errors.json
+
+outputs/
+
+# Local credentials and generated reference payloads
+.env.*
+!.env.example
+configs/final_reference_request_template_v2.json
