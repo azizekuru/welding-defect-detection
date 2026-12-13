@@ -144,7 +144,7 @@ python scripts/prepare_development.py
 ```
 
 This writes 30 anonymous, unannotated, lossless grayscale PNG images to
-`outputs/development/images/`. Only those images may be sent to the model.
+`outputs/development/images/`. Only unannotated originals or verified processing exports may be sent to the model.
 `private_manifest.csv` contains true labels and source identifiers for offline
 evaluation; never send it to the model. `reserved_development_images.csv` records
 all related crops and identical JPEGs to exclude when constructing the test set.
@@ -171,3 +171,22 @@ statistics are saved with the outputs; these are not classification metrics.
 
 See [the preprocessing notes](docs/PREPROCESSING.md) for settings, reproduction
 and limitations. These are the initial candidates; subsequent baseline evaluation and ongoing development are described above. Generated outputs are ignored by Git.
+
+
+## Development checkpoint - 13 December 2026
+
+Recent matched repeated diagnostics did not establish a reliable improvement
+over the current background correction + CLAHE baseline. These are small,
+repeatedly examined development subsets, not new final-test accuracy.
+
+| Matched development comparison | Current mean Macro-F1 | Candidate mean Macro-F1 |
+| --- | ---: | ---: |
+| Bounded morphology | 0.735 | 0.740 |
+| Watershed-supported morphology | 0.696 | 0.631 |
+| Homomorphic correction + CLAHE | 0.705 | 0.688 |
+
+Each row has its own fresh control responses; cross-row ranking is not justified.
+See [the current development checkpoint](docs/DEVELOPMENT_CHECKPOINT_2026_12_13.md)
+for per-class tradeoffs, repeatability, offline ROI/morphology audits and links to
+reproduction scripts. The [historical frozen checkpoint](docs/RESULTS_CHECKPOINT.md)
+is preserved separately. Data, generated photographs and raw API runs stay local.

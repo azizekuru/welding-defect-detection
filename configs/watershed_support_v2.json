@@ -1,0 +1,26 @@
+{
+  "version": "selective-morphology-v2",
+  "minimum_component_area": 2,
+  "maximum_component_area": 40,
+  "maximum_box_side": 12,
+  "maximum_aspect_ratio": 2.5,
+  "minimum_box_fill": 0.35,
+  "border_margin": 2,
+  "context_dilation_size": 3,
+  "feather_kernel_size": 3,
+  "feather_sigma": 0.6,
+  "purpose": "distance-transform watershed diagnostic with unchanged selection rules; no defect classification",
+  "response_threshold": 20,
+  "polarities": [
+    "black_hat",
+    "white_top_hat"
+  ],
+  "watershed": {
+    "seed_neighborhood": 5,
+    "minimum_seed_distance": 1.0,
+    "padding": 2,
+    "split_only_oversized_rejected_components": true,
+    "retain_original_accepted_components": true,
+    "surface": "binary_support_gradient"
+  }
+}

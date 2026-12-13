@@ -1,0 +1,11 @@
+{
+  "version": "homomorphic-v1",
+  "gamma_low": 0.75,
+  "gamma_high": 1.0,
+  "cutoff_cycles_per_pixel": 0.025,
+  "transition_c": 1.0,
+  "reflect_padding": 32,
+  "clahe_clip": 2.0,
+  "clahe_grid": [4, 2],
+  "purpose": "fixed offline log-frequency illumination hypothesis; padded mean log intensity restored"
+}

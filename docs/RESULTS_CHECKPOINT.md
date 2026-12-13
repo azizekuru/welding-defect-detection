@@ -96,3 +96,10 @@ See the individual method documents for preparation/dry-run commands and context
 requirements. Preserve all failure history. Do not mix cached responses from
 different prompts, model IDs, generation settings or visual inputs. Paper detector
 mAP and this project's image-level classification metrics are different tasks.
+
+
+## Later development
+
+See [the 13 December development checkpoint](DEVELOPMENT_CHECKPOINT_2026_12_13.md).
+The historical results above remain unchanged; the newer diagnostics are not
+new held-out accuracy measurements.

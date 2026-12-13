@@ -1,0 +1,14 @@
+{
+  "version": "morphological-detail-v2",
+  "kernel_sizes": [
+    5,
+    9
+  ],
+  "kernel_shape": "ellipse",
+  "detail_gain": 0.5,
+  "border": "BORDER_REFLECT_101",
+  "baseline": "full background correction + CLAHE 2.0",
+  "formula": "d=0.5*(white-black); direct=round_clip(I+d); bounded=round(I+d*where(d>=0,(255-I)/255,I/255))",
+  "purpose": "offline development inspection; maps are intensity residuals, not defect labels or segmentation",
+  "direct_variant_role": "human clipping diagnostic; not selected classifier input"
+}

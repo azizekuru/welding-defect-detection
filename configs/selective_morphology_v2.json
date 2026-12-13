@@ -1,0 +1,18 @@
+{
+  "version": "selective-morphology-v2",
+  "minimum_component_area": 2,
+  "maximum_component_area": 40,
+  "maximum_box_side": 12,
+  "maximum_aspect_ratio": 2.5,
+  "minimum_box_fill": 0.35,
+  "border_margin": 2,
+  "context_dilation_size": 3,
+  "feather_kernel_size": 3,
+  "feather_sigma": 0.6,
+  "purpose": "fixed annotation-blind hypothesis for local contrast support; not pore detection",
+  "response_threshold": 20,
+  "polarities": [
+    "black_hat",
+    "white_top_hat"
+  ]
+}

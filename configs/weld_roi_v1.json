@@ -1,0 +1,15 @@
+{
+  "version": "weld-roi-v1",
+  "gaussian_kernel": 3,
+  "gaussian_sigma": 0.8,
+  "closing_kernel": 5,
+  "minimum_intensity_span": 20,
+  "minimum_component_area_fraction": 0.1,
+  "minimum_width_fraction": 0.55,
+  "minimum_height_fraction": 0.3,
+  "maximum_center_offset_fraction": 0.25,
+  "minimum_crop_area_fraction": 0.5,
+  "context_pixels": 3,
+  "neutral_gray": 128,
+  "purpose": "annotation-blind weld-region hypothesis; full-image fallback if evidence is weak"
+}

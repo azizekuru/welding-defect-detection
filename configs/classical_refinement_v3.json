@@ -1,0 +1,16 @@
+{
+  "version": "classical-refinement-v3",
+  "samples": "26 existing development queries; four reference images excluded",
+  "illumination": {"sigma_height_fraction": 0.25, "minimum_sigma": 2.0, "offset": 128.0},
+  "tile_grid": [4, 2],
+  "bilateral": {"diameter": 3, "sigma_color": 10.0, "sigma_space": 1.0},
+  "variants": [
+    {"name": "original", "gain": 0.0, "clip_limit": null, "bilateral": false},
+    {"name": "current", "gain": 1.0, "clip_limit": 2.0, "bilateral": false},
+    {"name": "half_correction", "gain": 0.5, "clip_limit": 2.0, "bilateral": false},
+    {"name": "half_soft_clahe", "gain": 0.5, "clip_limit": 1.0, "bilateral": false},
+    {"name": "bilateral_half_soft", "gain": 0.5, "clip_limit": 1.0, "bilateral": true}
+  ],
+  "formula": "base - gain * Gaussian(base) + gain * 128; clip and round to uint8, then CLAHE",
+  "purpose": "offline development review; no quality ranking or accuracy claim; no API calls"
+}
