@@ -1,0 +1,35 @@
+﻿condition,correct,decisions,label_accuracy,exact,images,macro_f1,binary_accuracy,balanced_binary_accuracy,source_runs
+blackhat_only,80,120,0.6666666666666666,4,30,0.6352581242287125,0.8333333333333334,0.5,gemini-blackhat-bilateral-development-v1; gemini-blackhat-clahe-development-v1; gemini-blackhat-development-v1; gemini-blackhat-linear-development-v1; gemini-gaussian-blackhat-development-v1
+gaussian_blur_3x3,78,120,0.65,3,30,0.6186536416799575,0.8666666666666667,0.6,gemini-denoising-development-v1
+gaussian_blur,78,120,0.65,4,30,0.6164056498358824,0.8666666666666667,0.6,gemini-gaussian-blackhat-development-v1
+blackhat_linear,70,120,0.5833333333333334,0,30,0.609288824383164,0.8333333333333334,0.5,gemini-blackhat-linear-development-v1
+original [gemini-blackhat-development-v1],76,120,0.6333333333333333,4,30,0.6091486337795708,0.9,0.7,gemini-blackhat-development-v1
+gaussian_blackhat,78,120,0.65,5,30,0.6059047126078589,0.8333333333333334,0.58,gemini-gaussian-blackhat-development-v1
+original [gemini-adaptive-threshold-development-v1],75,120,0.625,3,30,0.6047932330827067,0.8666666666666667,0.6,gemini-adaptive-threshold-development-v1
+original [gemini-blackhat-bilateral-development-v1],75,120,0.625,3,30,0.6047932330827067,0.8666666666666667,0.6,gemini-blackhat-bilateral-development-v1
+original [gemini-blackhat-clahe-development-v1],75,120,0.625,3,30,0.6047932330827067,0.8666666666666667,0.6,gemini-blackhat-clahe-development-v1
+original [gemini-blackhat-linear-development-v1],75,120,0.625,3,30,0.6047932330827067,0.8666666666666667,0.6,gemini-blackhat-linear-development-v1
+original [gemini-contrast-illumination-development-v1],75,120,0.625,3,30,0.6047932330827067,0.8666666666666667,0.6,gemini-contrast-illumination-development-v1
+original [gemini-denoising-development-v1],75,120,0.625,3,30,0.6047932330827067,0.8666666666666667,0.6,gemini-denoising-development-v1
+original [gemini-development-v1],75,120,0.625,3,30,0.6047932330827067,0.8666666666666667,0.6,gemini-development-v1
+original [gemini-gaussian-blackhat-development-v1],75,120,0.625,3,30,0.6047932330827067,0.8666666666666667,0.6,gemini-gaussian-blackhat-development-v1
+original [gemini-sharpening-development-v1],75,120,0.625,3,30,0.6047932330827067,0.8666666666666667,0.6,gemini-sharpening-development-v1
+original [gemini-tophat-development-v1],75,120,0.625,3,30,0.6047932330827067,0.8666666666666667,0.6,gemini-tophat-development-v1
+linear_normalization,75,120,0.625,4,30,0.6018170426065163,0.8666666666666667,0.6,gemini-blackhat-linear-development-v1; gemini-contrast-illumination-development-v1
+contrast_bilateral,75,120,0.625,4,30,0.599695724173337,0.8666666666666667,0.6,gemini-development-v1
+tophat_only,73,120,0.6083333333333333,0,30,0.5992382087970324,0.8333333333333334,0.5,gemini-tophat-development-v1
+blackhat_clahe,67,120,0.5583333333333333,1,30,0.5906255012028869,0.8333333333333334,0.5,gemini-blackhat-clahe-development-v1
+laplacian_sharpen,75,120,0.625,4,30,0.5879423541188247,0.8666666666666667,0.6,gemini-sharpening-development-v1
+nlm_h5,74,120,0.6166666666666667,1,30,0.5869415950292758,0.8333333333333334,0.5,gemini-denoising-development-v1
+gamma_0_8,72,120,0.6,3,30,0.5814773213521609,0.8333333333333334,0.5,gemini-contrast-illumination-development-v1
+unsharp_mask,71,120,0.5916666666666667,2,30,0.5797077922077922,0.8333333333333334,0.5,gemini-sharpening-development-v1
+contrast,71,120,0.5916666666666667,3,30,0.5748983739837399,0.8333333333333334,0.5,gemini-development-v1
+clahe [gemini-blackhat-clahe-development-v1],66,120,0.55,3,30,0.573111658456486,0.8666666666666667,0.6,gemini-blackhat-clahe-development-v1
+clahe [gemini-contrast-illumination-development-v1],65,120,0.5416666666666666,3,30,0.5564449917898194,0.8666666666666667,0.6,gemini-contrast-illumination-development-v1
+adaptive_binary_inv,74,120,0.6166666666666667,2,30,0.55569087538397,0.8,0.48,gemini-adaptive-threshold-development-v1
+gaussian_background_correction,67,120,0.5583333333333333,2,30,0.5466269841269842,0.8333333333333334,0.5,gemini-contrast-illumination-development-v1
+high_boost,67,120,0.5583333333333333,3,30,0.5394438894438894,0.8666666666666667,0.6,gemini-sharpening-development-v1
+bilateral_filter,75,120,0.625,5,30,0.5371378621378622,0.8666666666666667,0.6799999999999999,gemini-blackhat-bilateral-development-v1; gemini-denoising-development-v1
+median_blur_3x3,73,120,0.6083333333333333,4,30,0.5157509157509157,0.8,0.56,gemini-denoising-development-v1
+blackhat_bilateral,79,120,0.6583333333333333,5,30,0.4998755898755899,0.6666666666666666,0.56,gemini-blackhat-bilateral-development-v1
+adaptive_binary,64,120,0.5333333333333333,2,30,0.412797619047619,0.8333333333333334,0.5,gemini-adaptive-threshold-development-v1
