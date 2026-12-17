@@ -28,7 +28,7 @@ def metrics(c):
             'f1': divide(2 * c['tp'], 2 * c['tp'] + c['fp'] + c['fn'])}
 
 
-def evaluate(run, truth_path):
+def evaluate(run, truth_path, exclude_samples=()):
     config = json.loads((run / 'run_config.json').read_text(encoding='utf-8'))
     truth_rows = list(csv.DictReader(truth_path.open(encoding='utf-8')))
     if len({row['sample_id'] for row in truth_rows}) != len(truth_rows):
@@ -39,6 +39,9 @@ def evaluate(run, truth_path):
             raise ValueError('Ground truth must contain 0/1 labels')
         truth[row['sample_id']] = {k: row[k] == '1' for k in CLASSES}
     grouped, comparisons, expected_pairs = {}, [], set()
+    excluded = set(exclude_samples)
+    if not excluded <= {task['sample_id'] for task in config['images']}:
+        raise ValueError('Unknown sample in metric exclusions')
     for task in config['images']:
         sample, variant = task['sample_id'], task['variant']
         if (sample, variant) in expected_pairs:
@@ -58,6 +61,8 @@ def evaluate(run, truth_path):
         predicted = record.get('prediction')
         if not isinstance(predicted, dict) or set(predicted) != set(CLASSES) or any(type(v) is not bool for v in predicted.values()):
             raise ValueError('Invalid prediction')
+        if sample in excluded:
+            continue
         grouped.setdefault(variant, []).append((sample, truth[sample], predicted))
         false_positive = [k for k in CLASSES if predicted[k] and not truth[sample][k]]
         false_negative = [k for k in CLASSES if truth[sample][k] and not predicted[k]]
@@ -119,8 +124,9 @@ def main():
     parser.add_argument('--run', type=Path, default=ROOT / 'outputs/gemini-3.5-pilot-v1')
     parser.add_argument('--truth', type=Path, default=ROOT / 'outputs/development/private_manifest.csv')
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--exclude-sample', action='append', default=[])
     args = parser.parse_args()
-    summary, comparisons = evaluate(args.run, args.truth)
+    summary, comparisons = evaluate(args.run, args.truth, args.exclude_sample)
     output = args.output or args.run / 'evaluation'
     output.mkdir(parents=True, exist_ok=True)
     (output / 'metrics.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
