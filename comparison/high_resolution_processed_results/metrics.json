@@ -1,0 +1,97 @@
+{
+  "subset": "high_resolution_welds",
+  "model_requested": "gemini-3.5-flash-lite",
+  "preprocessing": {
+    "illumination": {
+      "sigma_height_fraction": 0.25,
+      "minimum_sigma": 2.0,
+      "offset": 128.0
+    },
+    "clahe": {
+      "clip_limit": 2.0,
+      "tile_grid": [
+        4,
+        2
+      ]
+    }
+  },
+  "request_template_sha256": "2b0c80c9b3613690b4a2e099363be15c3d9757182b83e0535432e77a0d9d2c63",
+  "reference_protocol_sha256": "7707775929a54648cd0138bdd01daa2d5d30969fcb671a41789213c153d0b1f2",
+  "included_images": 1022,
+  "reference_query_overlap": false,
+  "query_annotations_supplied": false,
+  "evaluation": {
+    "purpose": "processed_high_resolution_dataset",
+    "final_test": false,
+    "model_requested": "gemini-3.5-flash-lite",
+    "samples_per_variant": 1022,
+    "zero_division": 0,
+    "variants": {
+      "illumination_clahe": {
+        "images": 1022,
+        "exact_match_count": 134,
+        "exact_match_accuracy": 0.13111545988258316,
+        "correct_label_decisions": 2490,
+        "label_decisions": 4088,
+        "label_accuracy": 0.6090998043052838,
+        "macro_f1": 0.700862067836029,
+        "micro_f1": 0.7410048622366289,
+        "per_class": {
+          "pore": {
+            "tp": 220,
+            "fp": 724,
+            "fn": 9,
+            "tn": 69,
+            "precision": 0.2330508474576271,
+            "recall": 0.9606986899563319,
+            "f1": 0.3751065643648764,
+            "support": 229
+          },
+          "deposit": {
+            "tp": 436,
+            "fp": 113,
+            "fn": 345,
+            "tn": 128,
+            "precision": 0.7941712204007286,
+            "recall": 0.558258642765685,
+            "f1": 0.6556390977443609,
+            "support": 781
+          },
+          "discontinuity": {
+            "tp": 725,
+            "fp": 0,
+            "fn": 297,
+            "tn": 0,
+            "precision": 1.0,
+            "recall": 0.7093933463796478,
+            "f1": 0.8299942759015455,
+            "support": 1022
+          },
+          "stain": {
+            "tp": 905,
+            "fp": 34,
+            "fn": 76,
+            "tn": 7,
+            "precision": 0.9637912673056444,
+            "recall": 0.9225280326197758,
+            "f1": 0.9427083333333334,
+            "support": 981
+          }
+        },
+        "binary": {
+          "tp": 1015,
+          "fp": 0,
+          "fn": 7,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.9931506849315068,
+          "f1": 0.9965635738831615,
+          "accuracy": 0.9931506849315068,
+          "balanced_accuracy": null,
+          "always_positive_baseline_accuracy": 1.0
+        }
+      }
+    },
+    "limitation": "Complete high-resolution subset evaluated retrospectively. All images have annotations, so binary balanced accuracy is undefined."
+  }
+}
