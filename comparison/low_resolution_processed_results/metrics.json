@@ -1,0 +1,87 @@
+{
+  "purpose": "processed_low_resolution_dataset",
+  "final_test": false,
+  "model_requested": "gemini-3.5-flash-lite",
+  "samples_per_variant": 1992,
+  "zero_division": 0,
+  "variants": {
+    "illumination_clahe": {
+      "images": 1992,
+      "exact_match_count": 331,
+      "exact_match_accuracy": 0.16616465863453816,
+      "correct_label_decisions": 5442,
+      "label_decisions": 7968,
+      "label_accuracy": 0.6829819277108434,
+      "macro_f1": 0.6738602867820614,
+      "micro_f1": 0.7171965965069413,
+      "per_class": {
+        "pore": {
+          "tp": 409,
+          "fp": 704,
+          "fn": 104,
+          "tn": 775,
+          "precision": 0.3674752920035939,
+          "recall": 0.797270955165692,
+          "f1": 0.5030750307503075,
+          "support": 513
+        },
+        "deposit": {
+          "tp": 485,
+          "fp": 575,
+          "fn": 270,
+          "tn": 662,
+          "precision": 0.45754716981132076,
+          "recall": 0.6423841059602649,
+          "f1": 0.5344352617079889,
+          "support": 755
+        },
+        "discontinuity": {
+          "tp": 1493,
+          "fp": 68,
+          "fn": 339,
+          "tn": 92,
+          "precision": 0.9564381806534273,
+          "recall": 0.8149563318777293,
+          "f1": 0.8800471559092249,
+          "support": 1832
+        },
+        "stain": {
+          "tp": 816,
+          "fp": 151,
+          "fn": 315,
+          "tn": 710,
+          "precision": 0.843846949327818,
+          "recall": 0.7214854111405835,
+          "f1": 0.7778836987607245,
+          "support": 1131
+        }
+      },
+      "binary": {
+        "tp": 1750,
+        "fp": 28,
+        "fn": 166,
+        "tn": 48,
+        "precision": 0.984251968503937,
+        "recall": 0.9133611691022965,
+        "f1": 0.9474824038982134,
+        "accuracy": 0.9026104417670683,
+        "balanced_accuracy": 0.7724700582353587,
+        "always_positive_baseline_accuracy": 0.9618473895582329
+      }
+    }
+  },
+  "limitation": "Retrospective evaluation of the low-resolution subset. Reference capture groups were classified but excluded from scoring. If these images or outputs were previously examined, this is not an untouched independent final test.",
+  "classified_images_including_reference_groups": 2000,
+  "scored_images": 1992,
+  "excluded_reference_capture_group_images": 8,
+  "excluded_sample_ids": [
+    "low_resolution_welds__200907_115929_0000000001_CAM1_NG_0",
+    "low_resolution_welds__200907_115929_0000000001_CAM1_NG_1",
+    "low_resolution_welds__200908_030045_0000000001_CAM1_OK_0",
+    "low_resolution_welds__200908_030045_0000000001_CAM1_OK_1",
+    "low_resolution_welds__200908_085948_0000000001_CAM1_NG_0",
+    "low_resolution_welds__200908_085948_0000000001_CAM1_NG_1",
+    "low_resolution_welds__200908_115650_0000000001_CAM1_NG_0",
+    "low_resolution_welds__200908_115650_0000000001_CAM1_NG_1"
+  ]
+}
